@@ -7,7 +7,7 @@
     footer: { addr: ['서울특별시 동대문구 서울시립대로 163 서울시립대학교 21세기관 718호 (02504)', '21st Century Bldg. Rm 718, 163 Seoulsiripdae-ro, Dongdaemun-gu, Seoul 02504, Korea'], dept: ['서울시립대학교 도시행정학과', 'Dept. of Urban Administration, University of Seoul'] },
     pub: { all: ['전체', 'All'], search: ['제목·저자·학술지 검색', 'Search title, author or journal'], abs: ['초록', 'Abstract'], link: ['원문', 'Full text'], cite: ['인용 복사', 'Cite'], copied: ['복사됨', 'Copied'], n: ['편', 'papers'], accepted: ['게재 확정', 'Accepted'] },
     proj: { all: ['전체', 'All'], pi: ['연구책임', 'Principal investigator'], co: ['공동연구', 'Co-investigator'], ongoing: ['진행 중', 'Ongoing'], on: ['진행중', 'Ongoing'], piTag: ['연구책임', 'PI'], coTag: ['공동연구', 'Co-I'] },
-    news: { all: ['전체', 'All'], media: ['언론·칼럼', 'Media'], award: ['수상', 'Awards'], lab: ['연구실', 'Lab'], activity: ['학술활동', 'Activities'], read: ['기사 보기', 'Read article'], photo: ['사진', 'Photo'] },
+    news: { all: ['전체', 'All'], media: ['언론·칼럼', 'Media'], award: ['수상', 'Awards'], lab: ['연구실', 'Lab'], activity: ['학술활동', 'Activities'], read: ['기사 보기', 'Read article'], photo: ['사진', 'Photo'], poster: ['포스터', 'Poster'] },
     mem: { PhD: ['박사과정', 'Ph.D. student'], MS: ['석사과정', 'M.S. student'], UG: ['학석사연계과정', 'BS–MS student'], phdDeg: ['박사', 'Ph.D.'], msDeg: ['석사', 'M.S.'], name: ['이름', 'Name'], program: ['과정', 'Program'], major: ['전공', 'Major'], interests: ['연구 관심', 'Research interests'], affil: ['소속', 'Affiliation'], ft: ['전일제', 'Full-time'], pt: ['재직자', 'Working professionals'] },
     prog: { grad: ['일반대학원', 'Graduate School'], urban: ['도시과학대학원', 'Graduate School of Urban Sciences'], intl: ['국제도시과학대학원', 'International School of Urban Sciences'] },
     more: ['전체 보기', 'View all'], lang: ['EN', '한국어']
@@ -136,7 +136,9 @@
     const cat = n.cat ? `<span class="nc">${t(I18N.news[n.cat])}</span>` : '';
     const acts = [];
     if (n.link) acts.push(`<a class="nact" href="${esc(n.link)}" target="_blank" rel="noopener">${t(I18N.news.read)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5"/></svg></a>`);
-    if (n.img) acts.push(`<button class="nact" type="button" data-img="${esc(n.img)}" data-alt="${esc(n.img_src||'')}" data-cap="${esc(n.title)}">${t(I18N.news.photo)}<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="2" width="9" height="8" rx="1"/><path d="M1.5 8l2.5-2.5 2 2 1.5-1.5L10.5 8"/></svg></button>`);
+    const picBtn = (src, alt, label) => `<button class="nact" type="button" data-img="${esc(src)}" data-alt="${esc(alt||'')}" data-cap="${esc(n.title)}">${label}<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="2" width="9" height="8" rx="1"/><path d="M1.5 8l2.5-2.5 2 2 1.5-1.5L10.5 8"/></svg></button>`;
+    if (n.img) acts.push(picBtn(n.img, n.img_src, t(I18N.news.photo)));
+    if (n.poster) acts.push(picBtn(n.poster, n.poster_src, t(I18N.news.poster)));
     return `<li class="ncard"><div class="nm"><div class="nh"><time>${fmtDate(n.date)}</time>${cat}</div><div class="t">${esc(n.title)}</div>${n.body ? `<div class="b">${esc(n.body)}</div>` : ''}</div>${acts.length ? `<div class="na">${acts.join('')}</div>` : ''}</li>`;
   }
   document.addEventListener('click', e => {
