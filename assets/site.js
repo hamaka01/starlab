@@ -93,7 +93,7 @@
     const el = document.getElementById('media'); if (!el) return;
     const vs = D.videos || [];
     if (!vs.length) { el.closest('section').style.display = 'none'; return; }
-    el.className = 'grid ' + (vs.length === 1 ? 'c2' : vs.length === 2 ? 'c2' : 'c3');
+    el.className = 'grid ' + (vs.length <= 2 || vs.length === 4 ? 'c2' : 'c3');
     el.innerHTML = vs.map(v => {
       const ttl = lang() && v.title_en ? v.title_en : v.title;
       return `<div><div class="video" data-yt="${esc(v.yt)}" data-title="${esc(ttl)}"></div><p class="small muted" style="margin-top:8px">${esc(ttl)}</p></div>`;
